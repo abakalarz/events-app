@@ -1,17 +1,17 @@
 import { Link, useNavigate } from "react-router";
 import { apiRequest } from "../api/api";
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { AuthContext } from "../context/AuthContext.jsx";
 
 export default function SignIn() {
-  // TODO: form, POST /api/auth/login, save token, go to /
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { logIn } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  async function handleSignin(e) {
+  async function handleSignIn(e) {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -23,7 +23,7 @@ export default function SignIn() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(userData),
       });
-      localStorage.setItem("token", response.token);
+      logIn(response.token);
       navigate("/");
     } catch (err) {
       setError(err.message);
@@ -33,7 +33,7 @@ export default function SignIn() {
   }
 
   return (
-    <form onSubmit={handleSignin} className="mx-auto flex max-w-sm flex-col gap-3">
+    <form onSubmit={handleSignIn} className="mx-auto flex max-w-sm flex-col gap-3">
       <h1 className="text-2xl font-bold">Sign in</h1>
 
       <label className="flex flex-col gap-1">
@@ -57,7 +57,7 @@ export default function SignIn() {
       {error && <p className="text-red-600">{error}</p>}
 
       <button type="submit" disabled={loading} className="h-11 rounded bg-gray-900 text-white disabled:opacity-50">
-        {loading ? "Loading in..." : "Log in"}
+        {loading ? "Signing in..." : "Sign in"}
       </button>
 
       <p>
