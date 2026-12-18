@@ -2,6 +2,9 @@ import { Link, useNavigate } from "react-router";
 import { apiRequest } from "../api/api";
 import { useState } from "react";
 
+const inputClass =
+  "w-full border-b border-ink/40 bg-transparent py-2 text-base text-ink focus:border-accent";
+
 export default function SignUp() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -34,41 +37,48 @@ export default function SignUp() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto flex max-w-sm flex-col gap-3">
-      <h1 className="text-2xl font-bold">Sign up</h1>
+    <form onSubmit={handleSubmit} className="mx-auto flex max-w-md flex-col gap-6 rounded-lg border border-line bg-white p-8">
+      <header>
+        <h1 className="font-display text-3xl font-semibold text-forest">Sign up</h1>
+        <p className="mt-1 text-muted">A few details and you can add your own events.</p>
+      </header>
 
-      <label className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1 text-sm text-muted">
         Name (optional)
-        <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="h-11 rounded border px-3" />
+        <input type="text" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
       </label>
 
-      <label className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1 text-sm text-muted">
         Email
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="h-11 rounded border px-3" required />
+        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} required />
       </label>
 
-      <label className="flex flex-col gap-1">
-        Password
+      <label className="flex flex-col gap-1 text-sm text-muted">
+        Password (8–50 characters)
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           minLength={8}
           maxLength={50}
-          className="h-11 rounded border px-3"
+          className={inputClass}
           required
         />
       </label>
 
-      {error && <p className="text-red-600">{error}</p>}
+      {error && <p className="text-accent">{error}</p>}
 
-      <button type="submit" disabled={loading} className="h-11 rounded bg-gray-900 text-white disabled:opacity-50">
+      <button
+        type="submit"
+        disabled={loading}
+        className="h-11 cursor-pointer rounded bg-accent font-semibold text-white hover:bg-accent-dark disabled:opacity-50"
+      >
         {loading ? "Creating account..." : "Create account"}
       </button>
 
-      <p>
+      <p className="text-center text-sm text-muted">
         Already have an account?{" "}
-        <Link to="/signin" className="text-indigo-600 underline">
+        <Link to="/signin" className="text-accent underline">
           Sign in
         </Link>
       </p>

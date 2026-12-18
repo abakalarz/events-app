@@ -9,12 +9,15 @@ export default function EventCard({ event }) {
   return (
     <Link
       to={`/events/${event.id}`}
-      className="flex h-full flex-col gap-2 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+      className="group flex h-full flex-col gap-2 rounded-md border border-line bg-white p-5 transition-colors hover:border-forest"
     >
-      <p className="text-sm font-semibold text-indigo-600">{date}</p>
-      <h2 className="text-lg font-bold">{event.title}</h2>
-      <p className="text-sm text-gray-500">{event.location}</p>
-      <p className="line-clamp-2 text-gray-700">{event.description}</p>
+      <h2 className="font-display text-xl font-semibold leading-snug text-forest group-hover:text-accent">
+        {event.title}
+      </h2>
+      <p className="font-mono text-xs text-muted">
+        {date} · {event.location}
+      </p>
+      {event.description && <p className="line-clamp-2 text-ink/80">{event.description}</p>}
     </Link>
   );
 }
