@@ -31,7 +31,7 @@ export default function EventDetails() {
   }, [id]);
 
   async function handleDelete() {
-    if (!window.confirm("Delete this event?")) return;
+    if (!window.confirm("Delete this event? This cannot be undone.")) return;
 
     setDeleteError("");
     setDeleting(true);
@@ -45,13 +45,13 @@ export default function EventDetails() {
     }
   }
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <p className="font-mono text-sm text-muted">Loading...</p>;
   if (error) {
     return (
       <>
-        <p className="text-red-600">{error}</p>
-        <Link to="/" className="text-indigo-600 underline">
-          Back to events
+        <p className="text-accent">{error}</p>
+        <Link to="/" className="mt-4 inline-block font-mono text-sm text-muted hover:text-accent">
+          ← Back to events
         </Link>
       </>
     );
@@ -64,14 +64,16 @@ export default function EventDetails() {
   const isOrganizer = user && user.id === event.organizerId;
 
   return (
-    <>
-      <Link to="/" className="text-indigo-600 underline">
+    <article className="mx-auto max-w-2xl">
+      <Link to="/" className="font-mono text-sm text-muted hover:text-accent">
         ← Back to events
       </Link>
-      <h1 className="mt-4 text-3xl font-bold">{event.title}</h1>
-      <p className="mt-2 font-semibold text-indigo-600">{date}</p>
-      <p className="text-gray-500">{event.location}</p>
-      <p className="mt-4 whitespace-pre-line text-gray-700">{event.description}</p>
+      <h1 className="mt-6 font-display text-4xl font-semibold leading-tight text-forest">{event.title}</h1>
+      <p className="mt-3 font-mono text-sm text-muted">
+        {date} · {event.location}
+      </p>
+      <hr className="my-6 border-line" />
+      {event.description && <p className="whitespace-pre-line text-lg leading-relaxed">{event.description}</p>}
 
       {isOrganizer && (
         <>
@@ -79,13 +81,13 @@ export default function EventDetails() {
             type="button"
             onClick={handleDelete}
             disabled={deleting}
-            className="mt-6 cursor-pointer rounded border border-red-600 px-4 py-2 text-red-600 disabled:opacity-50"
+            className="mt-10 cursor-pointer rounded border border-accent px-4 py-2 text-accent hover:bg-accent hover:text-white disabled:opacity-50"
           >
             {deleting ? "Deleting..." : "Delete event"}
           </button>
-          {deleteError && <p className="mt-2 text-red-600">{deleteError}</p>}
+          {deleteError && <p className="mt-2 text-accent">{deleteError}</p>}
         </>
       )}
-    </>
+    </article>
   );
 }
