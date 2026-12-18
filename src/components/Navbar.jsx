@@ -15,7 +15,7 @@ export default function Navbar() {
     <header className="border-b border-line bg-white">
       <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4">
         <Link to="/" className="mr-auto font-display text-2xl font-semibold text-forest">
-          Events
+          Events Scheduler
         </Link>
 
         {token ? (
