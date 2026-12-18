@@ -23,12 +23,12 @@ export default function Home() {
   }, []);
 
   if (loading) return <p className="font-mono text-sm text-muted">Loading events...</p>;
-  if (error) return <p className="text-accent">Could not load events: {error}</p>;
+  if (error) return <p className="text-danger">Could not load events: {error}</p>;
 
   return (
     <>
       <header className="mb-8">
-        <h1 className="font-display text-4xl font-semibold text-forest">Upcoming events</h1>
+        <h1 className="font-display text-4xl font-semibold text-mint">Upcoming events</h1>
         <p className="mt-1 font-mono text-sm text-muted">{events.length} events in total</p>
       </header>
 

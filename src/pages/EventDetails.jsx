@@ -49,8 +49,8 @@ export default function EventDetails() {
   if (error) {
     return (
       <>
-        <p className="text-accent">{error}</p>
-        <Link to="/" className="mt-4 inline-block font-mono text-sm text-muted hover:text-accent">
+        <p className="text-danger">{error}</p>
+        <Link to="/" className="mt-4 inline-block font-mono text-sm text-muted hover:text-mint">
           ← Back to events
         </Link>
       </>
@@ -65,10 +65,10 @@ export default function EventDetails() {
 
   return (
     <article className="mx-auto max-w-2xl">
-      <Link to="/" className="font-mono text-sm text-muted hover:text-accent">
+      <Link to="/" className="font-mono text-sm text-muted hover:text-mint">
         ← Back to events
       </Link>
-      <h1 className="mt-6 font-display text-4xl font-semibold leading-tight text-forest">{event.title}</h1>
+      <h1 className="mt-6 font-display text-4xl font-semibold leading-tight text-mint">{event.title}</h1>
       <p className="mt-3 font-mono text-sm text-muted">
         {date} · {event.location}
       </p>
@@ -81,11 +81,11 @@ export default function EventDetails() {
             type="button"
             onClick={handleDelete}
             disabled={deleting}
-            className="mt-10 cursor-pointer rounded border border-accent px-4 py-2 text-accent hover:bg-accent hover:text-white disabled:opacity-50"
+            className="mt-10 cursor-pointer rounded border border-danger px-4 py-2 text-danger hover:bg-danger hover:text-night disabled:opacity-50"
           >
             {deleting ? "Deleting..." : "Delete event"}
           </button>
-          {deleteError && <p className="mt-2 text-accent">{deleteError}</p>}
+          {deleteError && <p className="mt-2 text-danger">{deleteError}</p>}
         </>
       )}
     </article>

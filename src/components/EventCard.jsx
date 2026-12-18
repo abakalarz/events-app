@@ -9,9 +9,9 @@ export default function EventCard({ event }) {
   return (
     <Link
       to={`/events/${event.id}`}
-      className="group flex h-full flex-col gap-2 rounded-md border border-line bg-white p-5 transition-colors hover:border-forest"
+      className="group flex h-full flex-col gap-2 rounded-md border border-line bg-surface p-5 transition-colors hover:border-leaf"
     >
-      <h2 className="font-display text-xl font-semibold leading-snug text-forest group-hover:text-accent">
+      <h2 className="font-display text-xl font-semibold leading-snug text-mint group-hover:text-white">
         {event.title}
       </h2>
       <p className="font-mono text-xs text-muted">

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { apiRequest } from "../api/api";
 
 const inputClass =
-  "w-full border-b border-ink/40 bg-transparent py-2 text-base text-ink focus:border-accent";
+  "w-full border-b border-leaf/60 bg-transparent py-2 text-base text-ink focus:border-mint";
 
 export default function CreateEvent() {
   const [title, setTitle] = useState("");
@@ -39,9 +39,9 @@ export default function CreateEvent() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto flex max-w-lg flex-col gap-6 rounded-lg border border-line bg-white p-8">
+    <form onSubmit={handleSubmit} className="mx-auto flex max-w-lg flex-col gap-6 rounded-lg border border-line bg-surface p-8">
       <header>
-        <h1 className="font-display text-3xl font-semibold text-forest">Create event</h1>
+        <h1 className="font-display text-3xl font-semibold text-mint">Create event</h1>
         <p className="mt-1 text-muted">Fill it in like an invitation. The rest takes care of itself.</p>
       </header>
 
@@ -65,12 +65,12 @@ export default function CreateEvent() {
         <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} required className={inputClass} />
       </label>
 
-      {error && <p className="text-accent">{error}</p>}
+      {error && <p className="text-danger">{error}</p>}
 
       <button
         type="submit"
         disabled={loading}
-        className="h-11 cursor-pointer rounded bg-accent font-semibold text-white hover:bg-accent-dark disabled:opacity-50"
+        className="h-11 cursor-pointer rounded bg-mint font-semibold text-night hover:bg-mint-light disabled:opacity-50"
       >
         {loading ? "Creating event..." : "Create event"}
       </button>

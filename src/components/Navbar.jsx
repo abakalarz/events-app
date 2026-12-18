@@ -12,9 +12,9 @@ export default function Navbar() {
   }
 
   return (
-    <header className="border-b border-line bg-white">
+    <header className="border-b border-line bg-surface">
       <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4">
-        <Link to="/" className="mr-auto font-display text-2xl font-semibold text-forest">
+        <Link to="/" className="mr-auto font-display text-2xl font-semibold text-mint">
           Events Scheduler
         </Link>
 
@@ -32,7 +32,7 @@ export default function Navbar() {
             <Link to="/signin" className="py-1 text-muted hover:text-ink">
               Sign in
             </Link>
-            <Link to="/signup" className="rounded bg-accent px-4 py-1.5 font-semibold text-white hover:bg-accent-dark">
+            <Link to="/signup" className="rounded bg-mint px-4 py-1.5 font-semibold text-night hover:bg-mint-light">
               Sign up
             </Link>
           </>

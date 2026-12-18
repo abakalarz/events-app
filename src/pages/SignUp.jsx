@@ -3,7 +3,7 @@ import { apiRequest } from "../api/api";
 import { useState } from "react";
 
 const inputClass =
-  "w-full border-b border-ink/40 bg-transparent py-2 text-base text-ink focus:border-accent";
+  "w-full border-b border-leaf/60 bg-transparent py-2 text-base text-ink focus:border-mint";
 
 export default function SignUp() {
   const [name, setName] = useState("");
@@ -37,9 +37,9 @@ export default function SignUp() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto flex max-w-md flex-col gap-6 rounded-lg border border-line bg-white p-8">
+    <form onSubmit={handleSubmit} className="mx-auto flex max-w-md flex-col gap-6 rounded-lg border border-line bg-surface p-8">
       <header>
-        <h1 className="font-display text-3xl font-semibold text-forest">Sign up</h1>
+        <h1 className="font-display text-3xl font-semibold text-mint">Sign up</h1>
         <p className="mt-1 text-muted">A few details and you can add your own events.</p>
       </header>
 
@@ -66,19 +66,19 @@ export default function SignUp() {
         />
       </label>
 
-      {error && <p className="text-accent">{error}</p>}
+      {error && <p className="text-danger">{error}</p>}
 
       <button
         type="submit"
         disabled={loading}
-        className="h-11 cursor-pointer rounded bg-accent font-semibold text-white hover:bg-accent-dark disabled:opacity-50"
+        className="h-11 cursor-pointer rounded bg-mint font-semibold text-night hover:bg-mint-light disabled:opacity-50"
       >
         {loading ? "Creating account..." : "Create account"}
       </button>
 
       <p className="text-center text-sm text-muted">
         Already have an account?{" "}
-        <Link to="/signin" className="text-accent underline">
+        <Link to="/signin" className="text-mint underline">
           Sign in
         </Link>
       </p>

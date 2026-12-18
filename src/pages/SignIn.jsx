@@ -4,7 +4,7 @@ import { useState, useContext } from "react";
 import { AuthContext } from "../context/AuthContext.jsx";
 
 const inputClass =
-  "w-full border-b border-ink/40 bg-transparent py-2 text-base text-ink focus:border-accent";
+  "w-full border-b border-leaf/60 bg-transparent py-2 text-base text-ink focus:border-mint";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
@@ -36,9 +36,9 @@ export default function SignIn() {
   }
 
   return (
-    <form onSubmit={handleSignIn} className="mx-auto flex max-w-md flex-col gap-6 rounded-lg border border-line bg-white p-8">
+    <form onSubmit={handleSignIn} className="mx-auto flex max-w-md flex-col gap-6 rounded-lg border border-line bg-surface p-8">
       <header>
-        <h1 className="font-display text-3xl font-semibold text-forest">Sign in</h1>
+        <h1 className="font-display text-3xl font-semibold text-mint">Sign in</h1>
         <p className="mt-1 text-muted">Welcome back. Sign in to add and manage events.</p>
       </header>
 
@@ -60,19 +60,19 @@ export default function SignIn() {
         />
       </label>
 
-      {error && <p className="text-accent">{error}</p>}
+      {error && <p className="text-danger">{error}</p>}
 
       <button
         type="submit"
         disabled={loading}
-        className="h-11 cursor-pointer rounded bg-accent font-semibold text-white hover:bg-accent-dark disabled:opacity-50"
+        className="h-11 cursor-pointer rounded bg-mint font-semibold text-night hover:bg-mint-light disabled:opacity-50"
       >
         {loading ? "Signing in..." : "Sign in"}
       </button>
 
       <p className="text-center text-sm text-muted">
         No account yet?{" "}
-        <Link to="/signup" className="text-accent underline">
+        <Link to="/signup" className="text-mint underline">
           Sign up
         </Link>
       </p>
