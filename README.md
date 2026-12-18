@@ -75,7 +75,6 @@ src/
 
 ## Status and known limitations
 
-- Deployment to Render is not done yet.
 - The API does not check who owns an event. The delete button is only hidden in the front end for other users, so a real back end would need to check this itself.
 - Editing events is planned as a next step.
 - The token is stored in `localStorage`. This is fine for a learning project, but real apps use safer solutions.
